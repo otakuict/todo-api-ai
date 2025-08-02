@@ -31,3 +31,11 @@ can you generate file ?
 
 in routes/todos.js
 add try catch and response 500 if catch is called and also log for error
+
+### 
+at README file , put curl of each example request  , it's easier to test 
+
+### 
+generate file for me
+
+
