@@ -1,0 +1,4 @@
+.env
+
+#/node_modules is add manually
+/node_modules
