@@ -22,8 +22,8 @@ A simple ToDo REST API built with Express.js, featuring JWT authentication, modu
 1. **Clone the repository**
 
    ```
-   git clone <your-repo-url>
-   cd todo-app
+   git clone https://github.com/otakuict/todo-api-ai.git
+   cd todo-api-ai
    ```
 
 2. **Install dependencies**
