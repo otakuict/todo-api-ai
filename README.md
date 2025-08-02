@@ -5,54 +5,49 @@ A simple ToDo REST API built with Express.js, featuring JWT authentication, modu
 ## Project Structure
 
 /todo-app  
- |-- app.js  
- |-- .env  
- |-- routes/  
- |-- todos.js  
- |-- auth.js  
- |-- services/  
- |-- todoService.js  
- |-- middleware/  
- |-- auth.js  
- |-- package.json  
- |-- README.md
+  |-- app.js  
+  |-- .env  
+  |-- routes/  
+      |-- todos.js  
+      |-- auth.js  
+  |-- services/  
+      |-- todoService.js  
+  |-- middleware/  
+      |-- auth.js  
+  |-- package.json  
+  |-- README.md  
 
 ## Setup & Installation
 
 1. **Clone the repository**
-
    ```
    git clone https://github.com/otakuict/todo-api-ai.git
    cd todo-api-ai
    ```
 
 2. **Install dependencies**
-
-   ```
-   npm install
-   ```
+    ```sh
+    npm install
+    ```
 
 3. **Create a `.env` file** in the project root:
-
-   ```
-   JWT_SECRET=your_super_secret_jwt
-   AUTH_USER=your_username
-   AUTH_PASS=your_password
-   ```
+    ```
+    JWT_SECRET=your_super_secret_jwt
+    AUTH_USER=your_username
+    AUTH_PASS=your_password
+    ```
 
 4. **Start the server**
 
-   For production:
+    For production:
+    ```sh
+    npm start
+    ```
 
-   ```
-   npm start
-   ```
-
-   For development (auto-restart with nodemon):
-
-   ```
-   npm run dev
-   ```
+    For development (auto-restart with nodemon):
+    ```sh
+    npm run dev
+    ```
 
 5. The API runs at: `http://localhost:3000/`
 
@@ -62,62 +57,56 @@ All `/todos` endpoints are protected with JWT.
 
 ### 1. Login to get a token
 
-POST /auth/login  
-Content-Type: application/json
-
-    {
-      "username": "<your_username>",
-      "password": "<your_password>"
-    }
+**Request:**
+```sh
+curl -X POST http://localhost:3000/auth/login   -H "Content-Type: application/json"   -d '{"username": "your_username", "password": "your_password"}'
+```
 
 **Response:**
+```json
+{"token": "<JWT_TOKEN>"}
+```
 
-    {
-      "token": "<JWT_TOKEN>"
-    }
-
-### 2. Use your JWT for all /todos requests:
+### 2. Use your JWT for all /todos requests
 
 Add this header to every request:  
 `Authorization: Bearer <JWT_TOKEN>`
 
-## API Endpoints
+---
+
+## API Endpoints & Example Requests
 
 ### Get All Todos
 
-GET /todos  
-Headers: Authorization: Bearer <JWT_TOKEN>
+```sh
+curl -X GET http://localhost:3000/todos   -H "Authorization: Bearer <JWT_TOKEN>"
+```
 
 ### Get a Single Todo
 
-GET /todos/:id  
-Headers: Authorization: Bearer <JWT_TOKEN>
+```sh
+curl -X GET http://localhost:3000/todos/1   -H "Authorization: Bearer <JWT_TOKEN>"
+```
 
 ### Create a Todo
 
-POST /todos  
-Headers: Authorization: Bearer <JWT_TOKEN>  
-Content-Type: application/json
-
-    {
-      "title": "Buy milk"
-    }
+```sh
+curl -X POST http://localhost:3000/todos   -H "Authorization: Bearer <JWT_TOKEN>"   -H "Content-Type: application/json"   -d '{"title": "Buy milk"}'
+```
 
 ### Update a Todo
 
-PUT /todos/:id  
-Headers: Authorization: Bearer <JWT_TOKEN>  
-Content-Type: application/json
-
-    {
-      "title": "Buy eggs",
-      "completed": true
-    }
+```sh
+curl -X PUT http://localhost:3000/todos/1   -H "Authorization: Bearer <JWT_TOKEN>"   -H "Content-Type: application/json"   -d '{"title": "Buy eggs", "completed": true}'
+```
 
 ### Delete a Todo
 
-DELETE /todos/:id  
-Headers: Authorization: Bearer <JWT_TOKEN>
+```sh
+curl -X DELETE http://localhost:3000/todos/1   -H "Authorization: Bearer <JWT_TOKEN>"
+```
+
+---
 
 ## Tech Stack
 
